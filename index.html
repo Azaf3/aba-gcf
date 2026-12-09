@@ -744,66 +744,6 @@ function defaultProductCategories(){
 
 const PRODUCT_UNITS = ['un','kg','g','L','ml','pct','cx','fardo','lata'];
 
-function seedData(){
-  const clientA = uid();
-  const clientB = uid();
-  const now = new Date();
-  return {
-    clients: [
-      {
-        id: clientA, name: 'Cliente Exemplo A', doc:'', phone:'', whatsapp:'',
-        address:'', cep:'', city:'Gama - DF', notes:'', status:'ativo', createdAt:'2026-08-04'
-      },
-      {
-        id: clientB, name: 'Cliente Exemplo B', doc:'', phone:'', whatsapp:'',
-        address:'', cep:'', city:'Gama - DF', notes:'Cliente institucional', status:'ativo', createdAt:'2026-08-14'
-      }
-    ],
-    orders: [
-      {
-        id: uid(), clientId: clientA, date:'2026-08-04', description:'10 Cestas Básicas P',
-        type:'Cesta Básica', saleValue: 704.00,
-        costs: [
-          {id: uid(), category:'Compras', description:'Comprovante 1', value:149.90, hasReceipt:true},
-          {id: uid(), category:'Compras', description:'Comprovante 2', value:268.40, hasReceipt:true},
-          {id: uid(), category:'Compras', description:'Comprovante 3', value:103.60, hasReceipt:true},
-          {id: uid(), category:'Frete', description:'Frete da entrega', value:45.00, hasReceipt:false},
-        ],
-        payments: [ {id: uid(), date:'2026-08-04', value:704.00, method:'PIX'} ],
-        notes:'', receipts: [], overdue:false
-      },
-      {
-        id: uid(), clientId: clientB, date:'2026-07-24', description:'Compra sob demanda — 1ª parte',
-        type:'Compra sob demanda', saleValue: 2190.00,
-        costs: [
-          {id: uid(), category:'Compras', description:'Primeira parte das compras — já lançada', value:1221.00, hasReceipt:false},
-          {id: uid(), category:'Gasolina', description:'Gasolina (1ª parte)', value:75.00, hasReceipt:false},
-          {id: uid(), category:'Entrega', description:'Entrega (1ª parte)', value:25.00, hasReceipt:false},
-        ],
-        payments: [ {id: uid(), date:'2026-07-24', value:2190.00, method:'PIX (parte 1)'} ],
-        notes:'Serviço cobrado em duas partes — esta é a 1ª parte.', receipts: [], overdue:false
-      },
-      {
-        id: uid(), clientId: clientB, date:'2026-08-14', description:'Compra sob demanda — 2ª parte',
-        type:'Compra sob demanda', saleValue: 2190.00,
-        costs: [
-          {id: uid(), category:'Compras', description:'Comprovante 1', value:764.33, hasReceipt:true},
-          {id: uid(), category:'Compras', description:'Comprovante 2', value:69.84, hasReceipt:true},
-          {id: uid(), category:'Compras', description:'Comprovante 3', value:27.90, hasReceipt:true},
-          {id: uid(), category:'Compras', description:'Comprovante 4', value:179.20, hasReceipt:true},
-          {id: uid(), category:'Gasolina', description:'Gasolina (2ª parte)', value:75.00, hasReceipt:false},
-          {id: uid(), category:'Entrega', description:'Entrega (2ª parte)', value:25.00, hasReceipt:false},
-        ],
-        payments: [ {id: uid(), date:'2026-08-14', value:2190.00, method:'PIX (parte 2)'} ],
-        notes:'Serviço cobrado em duas partes — esta é a 2ª parte.', receipts: [], overdue:false
-      }
-    ],
-    purchases: [],
-    expenses: [],
-    settings: { costCategories: defaultCostCategories(), expenseCategories: defaultExpenseCategories() }
-  };
-}
-
 function emptyDB(){
   return { clients:[], orders:[], purchases:[], expenses:[], products:[], stockMoves:[], suppliers:[], baskets:[], settings:{}, schemaVersion: SCHEMA_VERSION };
 }
@@ -2457,7 +2397,7 @@ function openClientModal(id){
   const editing = id ? DB.clients.find(c=>c.id===id) : null;
   const c = editing || { id:null, name:'', doc:'', phone:'', whatsapp:'', address:'', cep:'', city:'', notes:'', status:'ativo' };
   const body = `
-    <div class="field"><label>Nome do cliente *</label><input id="f_name" value="${escapeHtml(c.name)}" placeholder="Ex: Cliente Exemplo B"></div>
+    <div class="field"><label>Nome do cliente *</label><input id="f_name" value="${escapeHtml(c.name)}" placeholder="Ex: Mercadinho São José"></div>
     <div class="field-row">
       <div class="field"><label>CPF / CNPJ</label><input id="f_doc" value="${escapeHtml(c.doc)}"></div>
       <div class="field"><label>Status</label>
